@@ -1,0 +1,205 @@
+/* Auth layout — centered on cream background with lotus branding */
+
+.authRoot {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--color-bg);
+}
+
+/* ── Left panel: illustration/branding ── */
+.authLeft {
+  background-image: linear-gradient(rgba(27, 46, 46, 0.45), rgba(27, 46, 46, 0.45)), url('/auth-side-image.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px var(--space-8);
+  position: relative;
+  overflow: hidden;
+}
+
+.authBrand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.authBrandTagline {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+.authPillars {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.authPillar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 18px;
+  background: rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.authPillar:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* ── Right panel: form ── */
+.authRight {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-8);
+}
+
+.authFormWrapper {
+  width: 100%;
+  max-width: 400px;
+}
+
+.authFormTitle {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+.authFormSubtitle {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-8);
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.authFooter {
+  margin-top: var(--space-6);
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.authFooter a {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.authError {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: #FEF6ED;
+  border: 1px solid #EDCFA0;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  color: #8B5E28;
+}
+
+/* Role selector */
+.roleGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.roleCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  text-align: center;
+}
+
+.roleCard:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.roleCard.selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  box-shadow: 0 0 0 3px rgba(74,124,89,0.15);
+}
+
+.roleCardIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  transition: all var(--transition-base);
+}
+
+.roleCard.selected .roleCardIcon,
+.roleCard:hover .roleCardIcon {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.roleCardLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.roleCardDesc {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .authRoot {
+    grid-template-columns: 1fr;
+  }
+  .authLeft {
+    padding: var(--space-10) var(--space-6);
+    min-height: 260px;
+  }
+  .authBrandName { font-size: 1.875rem; }
+  .authRight { padding: var(--space-8) var(--space-5); }
+}

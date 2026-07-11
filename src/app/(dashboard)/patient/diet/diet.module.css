@@ -1,0 +1,438 @@
+/* AI Diet Planner page styles */
+
+.wizard {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.stepBar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: var(--space-10);
+}
+
+.stepItem {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.stepCircle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: var(--font-body);
+  flex-shrink: 0;
+  transition: all var(--transition-base);
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  position: relative;
+  z-index: 1;
+}
+
+.stepCircle.active {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(74,124,89,0.15);
+}
+
+.stepCircle.done {
+  border-color: var(--color-success);
+  background: var(--color-success);
+  color: #fff;
+}
+
+.stepLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-align: center;
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.stepLine {
+  flex: 1;
+  height: 2px;
+  background: var(--color-border-light);
+}
+
+.stepItemInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.stepCard {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-8);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.optionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.optionCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-3);
+  border: 2px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.optionCard:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.optionCard.selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  box-shadow: 0 0 0 3px rgba(74,124,89,0.12);
+}
+
+.optionCardLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.optionCardDesc {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.allergyChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.allergyChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 10px;
+  background: var(--color-accent-light);
+  border: 1px solid #EDCFA0;
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  color: var(--color-accent-dark);
+}
+
+.allergyChipRemove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-accent-dark);
+  font-size: 0.875rem;
+  padding: 0 2px;
+}
+
+.allergyInput {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.generatingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16) var(--space-8);
+  gap: var(--space-6);
+  text-align: center;
+}
+
+.generatingIcon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.generatingSteps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 320px;
+}
+
+.generatingStep {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.generatingStep.done {
+  color: var(--color-success);
+  background: var(--color-success-light);
+}
+
+.generatingStep.active {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.planHeader {
+  background: var(--color-primary);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: var(--space-8);
+  color: #fff;
+}
+
+.planHeaderTitle {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.planHeaderSub {
+  color: rgba(255,255,255,0.78);
+}
+
+.planMetricsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.planMetric {
+  text-align: center;
+  padding: var(--space-4);
+  background: rgba(255,255,255,0.12);
+  border-radius: var(--radius-md);
+}
+
+.planMetricValue {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.planMetricLabel {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.72);
+}
+
+.macroRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.macroItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.macroHeader {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: var(--color-text);
+}
+
+.macroBar {
+  height: 8px;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.macroFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+}
+
+.mealTimeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.mealItem {
+  display: flex;
+  gap: var(--space-4);
+  padding-bottom: var(--space-6);
+}
+
+.mealItem:last-child { padding-bottom: 0; }
+
+.mealTimeCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 80px;
+}
+
+.mealIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mealTime {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+.mealLine {
+  width: 2px;
+  background: var(--color-border-light);
+}
+
+.mealContent {
+  flex: 1;
+}
+
+.mealName {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  display: flex;
+  justify-content: space-between;
+}
+
+.mealCalories {
+  color: var(--color-accent-dark);
+}
+
+.mealFoods {
+  list-style: none;
+}
+
+.mealFoods li {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.tipCard {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-primary);
+  font-size: 0.875rem;
+}
+
+.tipNum {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+}
+
+.planActions {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--color-surface-2);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.historyCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-4);
+}
+
+.doshaBadge {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+}
+
+.doshaBadge.vata { background: #E8EFF8; color: #3D6B9A; }
+.doshaBadge.pitta { background: #FEF0E6; color: #C25A1A; }
+.doshaBadge.kapha { background: var(--color-primary-light); color: var(--color-primary); }
+.doshaBadge.unknown { background: var(--color-surface-2); color: var(--color-text-muted); }
+
+.tabs {
+  display: flex;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-lg);
+  padding: 4px;
+  margin-bottom: var(--space-8);
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: none;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.tab.active {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-weight: 600;
+}

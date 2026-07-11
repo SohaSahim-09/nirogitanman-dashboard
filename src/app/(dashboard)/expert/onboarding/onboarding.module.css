@@ -1,0 +1,41 @@
+/* Expert Onboarding Styles */
+
+.onboardContainer {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.dayCheckbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: 0.875rem;
+}
+
+.dayCheckbox:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.dayCheckbox input {
+  accent-color: var(--color-primary);
+}
+
+.formActions {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
